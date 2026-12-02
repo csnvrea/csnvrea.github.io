@@ -1255,6 +1255,73 @@ img {
   font-size: 1.3rem;
 }
 
+/* ---------- QR code (api.qrserver.com) ---------- */
+.qr-link {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  z-index: 4;
+  display: block;
+  padding: 0.3rem;
+  line-height: 0;
+  background: #fff;
+  border-radius: 0.6rem;
+  box-shadow: 0 6px 20px rgba(14, 8, 18, 0.35);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.qr-img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+}
+
+.qr-link:hover,
+.qr-link:focus-visible {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: var(--shadow-rose);
+  outline: none;
+}
+
+.qr-link:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+}
+
+/* Small hover / focus tooltip */
+.qr-link::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.45rem);
+  width: max-content;
+  padding: 0.25rem 0.5rem;
+  color: #fff;
+  background: rgba(26, 10, 20, 0.92);
+  border-radius: 0.4rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(3px);
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+  pointer-events: none;
+}
+
+.qr-link:hover::after,
+.qr-link:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qr-link, .qr-link::after { transition: none; }
+}
+
 .project-item.hide {
   display: none;
 }
